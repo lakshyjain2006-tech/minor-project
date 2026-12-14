@@ -1,0 +1,296 @@
+/* =============================================
+   BLOOD-BRIDGE — POST BLOOD REQUEST
+   ============================================= */
+
+@import url('./vars.css');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font); background: var(--bg); color: var(--text-primary); min-height: 100vh; }
+
+/* Warning banner */
+.bb-warning-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 32px;
+    background: var(--amber-light);
+    border-bottom: 1.5px solid var(--amber-border);
+    font-size: 13.5px;
+    color: var(--amber);
+}
+
+.bb-page { padding: 32px 0; }
+.bb-post-inner { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+.bb-page-header { margin-bottom: 28px; }
+.bb-page-header h1 { font-size: 28px; font-weight: 800; letter-spacing: -.5px; margin-bottom: 6px; }
+.bb-page-header p { font-size: 14px; color: var(--text-secondary); }
+
+/* Layout */
+.bb-post-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 24px;
+    align-items: start;
+}
+
+/* Form card */
+.bb-post-form-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-xl);
+    padding: 28px 32px;
+}
+
+/* Form elements */
+.bb-form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+.bb-form-group { margin-bottom: 20px; }
+.bb-form-group label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 7px;
+}
+.bb-opt { color: var(--red); font-weight: 400; }
+.bb-form-group input[type="text"],
+.bb-form-group input[type="tel"],
+.bb-form-group input[type="number"] {
+    width: 100%;
+    padding: 10px 13px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-sm);
+    font-size: 14px;
+    font-family: var(--font);
+    color: var(--text-primary);
+    background: var(--surface);
+    outline: none;
+    transition: border-color var(--t);
+}
+.bb-form-group input:focus { border-color: var(--red); }
+.bb-form-group input::placeholder { color: var(--text-muted); }
+
+.bb-select-wrap { position: relative; display: flex; align-items: center; }
+.bb-select-wrap select {
+    width: 100%;
+    padding: 10px 30px 10px 13px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-sm);
+    font-size: 14px;
+    font-family: var(--font);
+    color: var(--text-primary);
+    background: var(--surface);
+    appearance: none;
+    outline: none;
+    cursor: pointer;
+    transition: border-color var(--t);
+}
+.bb-select-wrap select:focus { border-color: var(--red); }
+.bb-chevron { position: absolute; right: 10px; color: var(--text-muted); pointer-events: none; }
+
+/* Blood grid */
+.bb-blood-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+.bb-blood-btn {
+    padding: 10px 0;
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-sm);
+    background: var(--surface);
+    font-size: 14px;
+    font-weight: 700;
+    font-family: var(--font);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all var(--t);
+}
+.bb-blood-btn:hover { border-color: var(--red); color: var(--red); }
+.bb-blood-btn.selected { background: var(--red); border-color: var(--red); color: #fff; }
+
+/* Units */
+.bb-units-row { display: flex; align-items: center; gap: 14px; }
+.bb-unit-btn {
+    width: 32px;
+    height: 32px;
+    border: 1.5px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface);
+    font-size: 18px;
+    font-weight: 700;
+    font-family: var(--font);
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color var(--t), color var(--t);
+    line-height: 1;
+}
+.bb-unit-btn:hover { border-color: var(--red); color: var(--red); }
+.bb-unit-val { font-size: 18px; font-weight: 800; min-width: 20px; text-align: center; }
+
+/* Urgency */
+.bb-urgency-tabs { display: flex; gap: 10px; flex-wrap: wrap; }
+.bb-urgency-tab {
+    padding: 8px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-sm);
+    background: var(--surface);
+    font-size: 13px;
+    font-weight: 600;
+    font-family: var(--font);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all var(--t);
+}
+.bb-urgency-tab:hover { border-color: var(--red); }
+.bb-urgency-tab.active { background: var(--red); border-color: var(--red); color: #fff; }
+
+/* Error */
+.bb-step-error {
+    padding: 10px 14px;
+    background: var(--red-light);
+    border: 1.5px solid var(--red-border);
+    border-radius: var(--r-sm);
+    font-size: 13px;
+    color: var(--red-dark);
+    margin-bottom: 14px;
+}
+
+/* Submit button */
+.bb-post-submit-btn {
+    width: 100%;
+    padding: 13px;
+    background: var(--red);
+    color: #fff;
+    border: none;
+    border-radius: var(--r-sm);
+    font-size: 15px;
+    font-weight: 700;
+    font-family: var(--font);
+    cursor: pointer;
+    transition: background var(--t);
+    margin-top: 8px;
+}
+.bb-post-submit-btn:hover { background: var(--red-dark); }
+.bb-post-submit-btn:disabled { opacity: .6; cursor: not-allowed; }
+
+/* Sidebar */
+.bb-prematch-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 18px 20px;
+    position: sticky;
+    top: 80px;
+}
+.bb-prematch-header {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1.5px solid var(--border);
+}
+.bb-prematch-body { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+.bb-prematch-count { font-size: 28px; font-weight: 800; color: var(--text-primary); margin: 8px 0 4px; }
+
+.bb-live-dot {
+    width: 8px; height: 8px;
+    background: var(--red); border-radius: 50%;
+    display: inline-block;
+    animation: bb-pulse 1.6s infinite;
+}
+@keyframes bb-pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+/* Toast */
+.bb-toast-post {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    padding: 12px 18px;
+    background: #dcfce7;
+    border: 1.5px solid #86efac;
+    border-radius: var(--r-md);
+    font-size: 13.5px;
+    color: #166534;
+    font-family: var(--font);
+    z-index: 9999;
+    box-shadow: var(--shadow-md);
+}
+
+@media (max-width: 900px) {
+    .bb-post-layout { grid-template-columns: 1fr; }
+    .bb-post-sidebar { order: -1; }
+}
+@media (max-width: 540px) {
+    .bb-form-row-2 { grid-template-columns: 1fr; }
+    .bb-blood-grid { grid-template-columns: repeat(4, 1fr); }
+    .bb-warning-banner { padding: 10px 16px; }
+}
+
+/* ---- Donor context banner ---- */
+.bb-donor-context-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: #f0fdf4;
+    border: 1.5px solid #86efac;
+    border-radius: var(--r-lg);
+    padding: 14px 20px;
+    margin-bottom: 20px;
+}
+.bb-donor-context-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.bb-donor-context-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--red);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.bb-donor-context-name {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+}
+.bb-donor-context-sub {
+    font-size: 12.5px;
+    color: #16a34a;
+    font-weight: 600;
+}
+.bb-donor-context-change {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color var(--t);
+}
+.bb-donor-context-change:hover { color: var(--red); }
+
+#guestRequests { margin-bottom: 22px; }
+#guestRequests button { border: 1px solid var(--red-border); color: var(--red-dark); background: white; border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+#refreshGuest { margin-left: auto; }
+.bb-guest-row { display:flex; align-items:center; flex-wrap:wrap; gap:10px; padding:14px 20px; border-top:1px solid var(--border); font-size:14px; }
+.bb-guest-row span { flex:1 1 240px; overflow-wrap:anywhere; }

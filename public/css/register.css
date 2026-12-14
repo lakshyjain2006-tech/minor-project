@@ -1,0 +1,317 @@
+/* =============================================
+   BLOOD-BRIDGE — REGISTER PAGE
+   ============================================= */
+
+@import url('./vars.css');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font); background: var(--bg); color: var(--text-primary); min-height: 100vh; }
+
+.bb-page { padding: 40px 24px; }
+.bb-register-inner { max-width: 600px; margin: 0 auto; }
+
+.bb-register-heading { margin-bottom: 24px; }
+.bb-register-heading h1 { font-size: 28px; font-weight: 800; letter-spacing: -.5px; margin-bottom: 6px; }
+.bb-register-heading p { font-size: 14px; color: var(--red); font-weight: 500; }
+
+/* Stepper */
+.bb-stepper {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 28px;
+}
+.bb-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+.bb-step.active .bb-step-num { background: var(--red); color: #fff; }
+.bb-step.active { color: var(--text-primary); }
+.bb-step.done .bb-step-num { background: #16a34a; color: #fff; }
+.bb-step.done { color: var(--text-secondary); }
+.bb-step-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background var(--t), color var(--t);
+}
+.bb-step-line { flex: 1; height: 1.5px; background: var(--border); margin: 0 8px; }
+
+/* Step card */
+.bb-step-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-xl);
+    padding: 28px 32px;
+    margin-bottom: 16px;
+}
+
+/* Form elements */
+.bb-form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+.bb-form-group { margin-bottom: 16px; }
+.bb-form-group label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 7px;
+}
+.bb-opt { font-weight: 400; color: var(--red); font-size: 13px; }
+.bb-form-group input[type="text"],
+.bb-form-group input[type="tel"],
+.bb-form-group input[type="email"],
+.bb-form-group input[type="number"],
+.bb-form-group input[type="date"] {
+    width: 100%;
+    padding: 10px 13px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-sm);
+    font-size: 14px;
+    font-family: var(--font);
+    color: var(--text-primary);
+    background: var(--surface);
+    outline: none;
+    transition: border-color var(--t);
+}
+.bb-form-group input:focus { border-color: var(--red); }
+.bb-form-group input::placeholder { color: var(--text-muted); }
+.bb-form-hint { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+
+/* Blood group grid */
+.bb-blood-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+.bb-blood-btn {
+    padding: 10px 0;
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-sm);
+    background: var(--surface);
+    font-size: 14px;
+    font-weight: 700;
+    font-family: var(--font);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all var(--t);
+    text-align: center;
+}
+.bb-blood-btn:hover { border-color: var(--red); color: var(--red); }
+.bb-blood-btn.selected { background: var(--red); border-color: var(--red); color: #fff; }
+
+/* Select */
+.bb-select-wrap { position: relative; display: flex; align-items: center; }
+.bb-select-wrap select {
+    width: 100%;
+    padding: 10px 30px 10px 13px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-sm);
+    font-size: 14px;
+    font-family: var(--font);
+    color: var(--text-primary);
+    background: var(--surface);
+    appearance: none;
+    outline: none;
+    cursor: pointer;
+    transition: border-color var(--t);
+}
+.bb-select-wrap select:focus { border-color: var(--red); }
+.bb-chevron { position: absolute; right: 10px; color: var(--text-muted); pointer-events: none; }
+
+/* GPS box */
+.bb-gps-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-sm);
+    background: var(--surface-2);
+    margin-bottom: 14px;
+    transition: border-color var(--t);
+}
+.bb-gps-box.locating { border-color: #d97706; background: #fffbeb; }
+.bb-gps-box.located  { border-color: #16a34a; background: #f0fdf4; }
+.bb-gps-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: none;
+    border: none;
+    font-size: 13.5px;
+    font-weight: 600;
+    font-family: var(--font);
+    color: var(--text-secondary);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color var(--t);
+}
+.bb-gps-btn:hover { color: var(--red); }
+.bb-gps-hint { font-size: 12.5px; color: var(--text-muted); }
+
+/* Checkbox row */
+.bb-checkbox-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    line-height: 1.5;
+    margin-bottom: 14px;
+}
+.bb-checkbox-row input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    accent-color: var(--red);
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+/* Step footer */
+.bb-step-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1.5px solid var(--border);
+}
+.bb-continue-btn {
+    padding: 10px 22px;
+    background: var(--red);
+    color: #fff;
+    border: none;
+    border-radius: var(--r-sm);
+    font-size: 14px;
+    font-weight: 700;
+    font-family: var(--font);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background var(--t);
+}
+.bb-continue-btn:hover { background: var(--red-dark); }
+.bb-continue-btn:disabled { opacity: .6; cursor: not-allowed; }
+.bb-back-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: var(--font);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: color var(--t);
+}
+.bb-back-btn:hover { color: var(--text-primary); }
+.bb-submit-btn {
+    padding: 10px 22px;
+    background: var(--red);
+    color: #fff;
+    border: none;
+    border-radius: var(--r-sm);
+    font-size: 14px;
+    font-weight: 700;
+    font-family: var(--font);
+    cursor: pointer;
+    transition: background var(--t);
+}
+.bb-submit-btn:hover { background: var(--red-dark); }
+.bb-submit-btn:disabled { opacity: .6; cursor: not-allowed; }
+
+/* Step error */
+.bb-step-error {
+    padding: 10px 14px;
+    background: var(--red-light);
+    border: 1.5px solid var(--red-border);
+    border-radius: var(--r-sm);
+    font-size: 13px;
+    color: var(--red-dark);
+    margin-top: 12px;
+}
+
+/* Review grid */
+.bb-review-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 20px;
+}
+.bb-review-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.bb-review-label { font-size: 13px; color: var(--text-muted); }
+.bb-review-value { font-size: 13px; font-weight: 600; color: var(--text-primary); text-align: right; }
+
+/* Demo notice */
+.bb-demo-notice {
+    padding: 10px 14px;
+    background: var(--amber-light);
+    border: 1.5px solid var(--amber-border);
+    border-radius: var(--r-sm);
+    font-size: 12.5px;
+    color: var(--amber);
+    margin-top: 12px;
+}
+
+/* Success */
+.bb-success-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-xl);
+    padding: 48px 40px;
+    text-align: center;
+    margin-bottom: 16px;
+}
+.bb-success-icon { font-size: 48px; margin-bottom: 16px; }
+.bb-success-card h2 { font-size: 24px; font-weight: 800; margin-bottom: 10px; }
+.bb-success-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+
+/* Footer link */
+.bb-already {
+    text-align: center;
+    font-size: 13.5px;
+    color: var(--text-muted);
+}
+.bb-already a { color: var(--red); font-weight: 600; text-decoration: none; }
+
+/* Toast */
+.bb-toast-reg {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    padding: 12px 18px;
+    background: #dcfce7;
+    border: 1.5px solid #86efac;
+    border-radius: var(--r-md);
+    font-size: 13.5px;
+    color: #166534;
+    font-family: var(--font);
+    z-index: 9999;
+    box-shadow: var(--shadow-md);
+}
+
+@media (max-width: 540px) {
+    .bb-step-card { padding: 20px 18px; }
+    .bb-form-row-2 { grid-template-columns: 1fr; }
+    .bb-blood-grid { grid-template-columns: repeat(4, 1fr); }
+    .bb-review-grid { grid-template-columns: 1fr; }
+}

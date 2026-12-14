@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Donor dashboard | BloodBridge</title>
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/donor-dashboard.css">
+</head>
+<body>
+<main class="account-page">
+  <div class="access">
+    <section class="intro">
+      <div class="eyebrow">
+        <svg width="25" height="20" viewBox="0 0 25 20" aria-hidden="true"><path d="M1 10h6l3-8 5 16 3-8h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        BloodBridge
+      </div>
+      <h1 id="context">Donor dashboard</h1>
+      <p id="description">Find nearby requests, manage your availability and track your donations in one place.</p>
+      <svg class="bridge" viewBox="0 0 460 330" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffcfbe"/><stop offset="1" stop-color="#ffe3d8"/></linearGradient>
+          <linearGradient id="water" x2="0" y2="1"><stop stop-color="#ffc5c8"/><stop offset="1" stop-color="#ffedef"/></linearGradient>
+          <linearGradient id="drop" x2=".7" y2="1"><stop stop-color="#ff5261"/><stop offset="1" stop-color="#ce1036"/></linearGradient>
+          <g id="tower" fill="#c62543"><path d="M0 248L4 98h10l4 150Z"/><path d="M2 95h14v7H2zM0 113h18v5H0zM-2 233h22v16H-2z"/><path d="M6 121h3v110H4z" fill="#f65865"/></g>
+        </defs>
+        <circle cx="235" cy="188" r="117" fill="url(#sun)"/>
+        <path fill="white" opacity=".85" d="M-10 127h39a21 21 0 0 1 39-10q20-3 25 10h35v5H-10zM309 83h34a17 17 0 0 1 32-4q16-4 22 6h40v4H309z"/>
+        <path d="M139 65q7-2 11 4 2-8 11-10M120 80q6-2 10 3 2-6 9-7M296 118q7-3 11 3 2-7 10-9" stroke="#b95465" stroke-width="2" stroke-linecap="round"/>
+        <path fill="#fbb6bb" d="M0 242v-68h28v18h8v-45h32v53h16v-23h10v-13h18v43h32v-13h23v25h17v-40h27v20h24v-11h11v-12h13v26h30v-18h20v-35h27v49h16v-21h25v-44h42v58h12v-34h29v94Z"/>
+        <path d="M398 139v24m-12-12h24" stroke="#fff6f5" stroke-width="6"/>
+        <path d="M0 242h460v88H0z" fill="url(#water)"/>
+        <path stroke="#fff5f5" stroke-width="3" stroke-linecap="round" d="M128 263h97m9 0h29m36 9h71M50 288h96m79-4h54m-115 24h80m20-12h46"/>
+        <g stroke="#d5304c">
+          <path d="M-4 185Q59 183 99 103Q230 266 361 103Q401 183 464 185" stroke-width="3"/>
+          <path stroke-width="1.5" d="M18 183v21m20-29v29m20-44v44m20-67v67m41-76v76m20-59v59m20-44v44m20-32v32m20-24v24m20-20v20m21-20v20m20-24v24m20-32v32m20-44v44m20-59v59m20-76v76m42-68v68m20-44v44m20-29v29m20-21v21"/>
+        </g>
+        <path fill="#b31938" d="M0 204h460v9H0z"/><path stroke="#db3050" stroke-width="2" d="M0 199h460"/>
+        <use href="#tower" x="90"/><use href="#tower" x="352"/>
+        <path fill="#e34a60" d="M0 204q17-16 39 4 18-2 27 14l27 22 47 11H0ZM460 194q-31 1-42 28-17-2-25 11l-64 21h131Z"/>
+        <path fill="#b32445" d="M0 231q25-10 50 9l48 23H0ZM460 218q-30 2-42 23l-39 17h81Z"/>
+        <path fill="url(#drop)" d="M230 33C218 54 188 86 188 109a42 42 0 0 0 84 0c0-23-30-55-42-76Z"/>
+        <path fill="white" d="M230 126l-17-16c-12-13 5-27 17-14 12-13 29 1 17 14Z"/>
+      </svg>
+    </section>
+    <section class="bb-login-card" aria-labelledby="heading">
+      <h2 id="heading">Welcome back</h2>
+      <p id="hint">Sign in to your BloodBridge account.</p>
+      <form id="credentials">
+        <label for="email">Email address</label>
+        <div class="field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+          <input type="email" name="email" id="email" placeholder="you@example.com" required autocomplete="email">
+        </div>
+        <div class="password-row"><label for="password">Password</label><button class="link" id="reset" type="button">Forgot password?</button></div>
+        <div class="field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>
+          <input type="password" name="password" id="password" placeholder="Enter your password" required minlength="6" autocomplete="current-password">
+          <button id="reveal" type="button" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-4 22 12 12 28 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button>
+        </div>
+        <div hidden id="message" role="status"></div>
+        <button class="bb-login-btn" type="submit"><span id="submitLabel">Sign in</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+        <div class="separator">or</div>
+        <button id="google" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true" style="stroke:none">
+            <path fill="#4285f4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.76h3.56c2.08-1.92 3.28-4.74 3.28-8.09Z"/>
+            <path fill="#34a853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.56-2.76A6.64 6.64 0 0 1 5.75 14H2.07v2.84A11 11 0 0 0 12 23Z"/>
+            <path fill="#fbbc05" d="M5.75 14a6.6 6.6 0 0 1 0-4V7.16H2.07a11 11 0 0 0 0 9.68Z"/>
+            <path fill="#ea4335" d="M12 5.36c1.62 0 3.07.56 4.21 1.65l3.15-3.15C17.45 2.09 14.97 1 12 1a11 11 0 0 0-9.93 6.16L5.75 10A6.6 6.6 0 0 1 12 5.36Z"/>
+          </svg>Continue with Google
+        </button>
+      </form>
+      <div class="signup"><span id="promptText">New to BloodBridge?</span> <button class="link" id="toggleMode" type="button">Create account</button></div>
+    </section>
+  </div>
+</main>
+<script src="/js/navbar.js"></script>
+<script src="/js/firebase-config.js"></script>
+<script src="/js/session.js"></script>
+<script src="/js/login.js"></script>
+</body>
+</html>

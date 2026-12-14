@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodBridge | Become a Donor</title>
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/register.css">
+</head>
+<body>
+
+<div class="bb-page">
+    <div class="bb-register-inner">
+
+        <!-- Page heading -->
+        <div class="bb-register-heading" id="registerHeading">
+            <h1>Become a donor</h1>
+            <p>Three quick steps. You can pause your availability any time from the dashboard.</p>
+        </div>
+
+        <!-- Stepper -->
+        <div class="bb-stepper" id="stepper">
+            <div class="bb-step active" data-step="1">
+                <div class="bb-step-num">1</div>
+                <span>Basic info</span>
+            </div>
+            <div class="bb-step-line"></div>
+            <div class="bb-step" data-step="2">
+                <div class="bb-step-num">2</div>
+                <span>Location</span>
+            </div>
+            <div class="bb-step-line"></div>
+            <div class="bb-step" data-step="3">
+                <div class="bb-step-num">3</div>
+                <span>Review &amp; submit</span>
+            </div>
+        </div>
+
+        <!-- Step cards -->
+        <div class="bb-step-card" id="step1">
+            <div class="bb-form-row-2">
+                <div class="bb-form-group">
+                    <label>Full name</label>
+                    <input type="text" id="regName" placeholder="e.g. Arjun Mehta">
+                </div>
+                <div class="bb-form-group">
+                    <label>Mobile number</label>
+                    <input type="tel" id="regPhone" placeholder="10-digit mobile" maxlength="10" inputmode="numeric">
+                </div>
+            </div>
+            <div class="bb-form-group">
+                <label for="regEmail">Email</label>
+                <input type="email" id="regEmail" placeholder="you@example.com" autocomplete="email" required>
+            </div>
+            <div class="bb-form-row-2">
+                <div class="bb-form-group">
+                    <label for="regAge">Age</label>
+                    <input type="number" min="18" max="65" id="regAge">
+                </div>
+                <div class="bb-form-group">
+                    <label for="regWeight">Weight (kg)</label>
+                    <input type="number" min="45" max="250" id="regWeight">
+                </div>
+            </div>
+            <div class="bb-form-group">
+                <label>Blood group</label>
+                <div class="bb-blood-grid" id="bloodGrid1">
+                    <button class="bb-blood-btn" data-group="O-">O-</button>
+                    <button class="bb-blood-btn" data-group="O+">O+</button>
+                    <button class="bb-blood-btn" data-group="A-">A-</button>
+                    <button class="bb-blood-btn" data-group="A+">A+</button>
+                    <button class="bb-blood-btn" data-group="B-">B-</button>
+                    <button class="bb-blood-btn" data-group="B+">B+</button>
+                    <button class="bb-blood-btn" data-group="AB-">AB-</button>
+                    <button class="bb-blood-btn" data-group="AB+">AB+</button>
+                </div>
+            </div>
+            <div class="bb-form-group">
+                <label>Last donation date <span class="bb-opt">(optional)</span></label>
+                <input type="date" id="regLastDonation">
+                <div class="bb-form-hint">Donors are auto-eligible 90 days after their last donation.</div>
+            </div>
+            <div id="step1Error" class="bb-step-error" style="display:none;"></div>
+            <div class="bb-step-footer">
+                <div></div>
+                <button class="bb-continue-btn" id="step1Next">Continue →</button>
+            </div>
+        </div>
+
+        <div class="bb-step-card" id="step2" style="display:none;">
+            <div class="bb-form-row-2">
+                <div class="bb-form-group">
+                    <label>City</label>
+                    <div class="bb-select-wrap">
+                        <select id="regCity" data-city-select data-placeholder="" data-default="Bengaluru">
+                        </select>
+                        <svg class="bb-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                </div>
+                <div class="bb-form-group">
+                    <label>Area / neighbourhood</label>
+                    <input type="text" id="regArea" placeholder="e.g. Koramangala">
+                </div>
+            </div>
+            <div class="bb-gps-box" id="gpsBox">
+                <button class="bb-gps-btn" id="gpsBtn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg>
+                    Use my exact location
+                </button>
+                <span class="bb-gps-hint" id="gpsHint">No GPS yet — we'll use the city centre. You can update later.</span>
+            </div>
+            <label class="bb-checkbox-row">
+                <input type="checkbox" id="regReady" checked>
+                <span>Ready for emergency requests right away</span>
+            </label>
+            <div id="step2Error" class="bb-step-error" style="display:none;"></div>
+            <div class="bb-step-footer">
+                <button class="bb-back-btn" id="step2Back">← Back</button>
+                <button class="bb-continue-btn" id="step2Next">Continue →</button>
+            </div>
+        </div>
+
+        <div class="bb-step-card" id="step3" style="display:none;">
+            <div class="bb-review-grid" id="reviewGrid"></div>
+            <label class="bb-checkbox-row" style="margin-top:16px;">
+                <input type="checkbox" id="regConsent">
+                <span>I consent to demo matching using fictional donor information.</span>
+            </label>
+            <div class="bb-demo-notice">Demo network: registered data stays in this app's database and is never shared with real hospitals.</div>
+            <div id="step3Error" class="bb-step-error" style="display:none;"></div>
+            <div class="bb-step-footer">
+                <button class="bb-back-btn" id="step3Back">← Back</button>
+                <button class="bb-submit-btn" id="submitBtn" type="button">Register donor</button>
+            </div>
+        </div>
+
+        <!-- Success -->
+        <div class="bb-success-card" id="successCard" tabindex="-1" role="status" style="display:none;">
+            <div class="bb-success-icon">✅</div>
+            <h2>Registration received</h2>
+            <p>Verify your email and sign in with the same address to activate demo matching when available. Documents are optional.</p>
+            <a href="/donor-verification.html" class="bb-continue-btn" style="display:inline-block;margin-top:20px;">Verify email →</a>
+        </div>
+
+        <p class="bb-already">Already registered? <a href="/donor-dashboard.html">Open your donor dashboard</a></p>
+
+    </div>
+</div>
+
+<!-- Toast -->
+<div class="bb-toast-reg" id="regToast" style="display:none;"></div>
+
+<script src="/js/navbar.js"></script>
+<script src="/js/cities.js"></script>
+<script src="/js/register.js"></script>
+</body>
+</html>

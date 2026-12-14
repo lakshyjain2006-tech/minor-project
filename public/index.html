@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodBridge | Real-time Blood Donor Network</title>
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/home.css">
+</head>
+<body>
+
+<!-- Navbar injected by navbar.js -->
+
+<!-- TICKER -->
+<div class="bb-ticker" id="bbTicker">
+    <div class="bb-ticker-track" id="bbTickerTrack">
+        Loading emergency feed...
+    </div>
+</div>
+
+<!-- HERO -->
+<section class="bb-hero">
+    <div class="bb-hero-inner">
+        <div class="bb-hero-text">
+            <div class="bb-hero-badge">
+                <span class="bb-live-dot"></span>
+                LIVE DONOR NETWORK
+            </div>
+            <h1>
+                Every minute counts.<br>
+                <span class="bb-hero-red">Find a matching donor in minutes.</span>
+            </h1>
+            <p class="bb-hero-sub">
+                Explore a simulated donor network. Match fictional requests by group, distance and availability, then track pledges as they arrive.
+            </p>
+            <div class="bb-hero-cta">
+                <a href="/donors.html" class="bb-cta-primary">Find Donors Now →</a>
+                <a href="/post-request.html" class="bb-cta-ghost">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Post Emergency Request
+                </a>
+            </div>
+            <div class="bb-hero-stats">
+                <div class="bb-hero-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    ACTIVE DONORS<br><strong id="statDonors">—</strong>
+                </div>
+                <div class="bb-hero-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+                    OPEN EMERGENCIES<br><strong id="statEmergencies">—</strong>
+                </div>
+                <div class="bb-hero-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    UNITS PLEDGED<br><strong id="statUnits">—</strong>
+                </div>
+            </div>
+        </div>
+        <div class="bb-hero-image">
+            <img src="https://images.unsplash.com/photo-1615461066841-6116e61058f4?w=600&q=80" alt="Blood donation" />
+            <div class="bb-live-feed">
+                <div class="bb-live-feed-header">
+                    <span>🔔 Live emergency feed</span>
+                    <span class="bb-live-dot"></span>
+                </div>
+                <div id="liveFeedItems" class="bb-live-feed-items">
+                    <div class="bb-feed-item"><span class="bb-feed-bg">O-</span> Fortis Hospital, Bannerghatta <span class="bb-feed-time">3 hrs ago</span></div>
+                    <div class="bb-feed-item"><span class="bb-feed-bg">B+</span> Victoria Hospital <span class="bb-feed-time">1 day ago</span></div>
+                    <div class="bb-feed-item"><span class="bb-feed-bg">A+</span> Manipal Hospital, Old Airport Road <span class="bb-feed-time">9 hrs ago</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ALERT BANNER -->
+<div class="bb-alert-banner" id="bbAlertBanner" style="display:none;">
+    <span>🔔 <span id="bbAlertText">Open requests</span></span>
+    <a href="/emergency.html" class="bb-alert-btn">Respond now</a>
+</div>
+
+<!-- STATS ROW -->
+<section class="bb-stats-section">
+    <div class="bb-stats-inner">
+        <div class="bb-stat-card">
+            <div class="bb-stat-label">REGISTERED DONORS</div>
+            <div class="bb-stat-value" id="statRegistered">—</div>
+        </div>
+        <div class="bb-stat-card">
+            <div class="bb-stat-label">VERIFIED DONORS</div>
+            <div class="bb-stat-value" id="statVerified">—</div>
+        </div>
+        <div class="bb-stat-card">
+            <div class="bb-stat-label">OPEN EMERGENCIES</div>
+            <div class="bb-stat-value" id="statOpenEmergencies">—</div>
+        </div>
+        <div class="bb-stat-card">
+            <div class="bb-stat-label">UNITS PLEDGED</div>
+            <div class="bb-stat-value" id="statUnitsPledged">—</div>
+            <div class="bb-stat-sub" id="statFulfilled"></div>
+        </div>
+    </div>
+    <div class="bb-donor-pool" id="bbDonorPool"></div>
+</section>
+
+<!-- COMPATIBILITY GUIDE -->
+<section class="bb-compat-section" id="compatibility">
+    <div class="bb-compat-inner">
+        <div class="bb-compat-left">
+            <div class="bb-section-badge">ABO / RH GUIDE</div>
+            <h2>Who can give to whom?</h2>
+            <p class="bb-compat-desc">
+                This demonstration uses a simplified compatibility chart. Pick a patient's group to see every compatible donor type — O- donors bridge to all eight groups, AB+ patients can receive from all of them.
+            </p>
+            <ul class="bb-compat-bullets">
+                <li>✅ Email verification for donor accounts</li>
+                <li>📍 GPS-matched within a 25 km hospital radius</li>
+                <li>🩸 90-day cooldown respected automatically</li>
+            </ul>
+        </div>
+        <div class="bb-compat-right">
+            <div class="bb-compat-card">
+                <div class="bb-compat-tabs" id="bbCompatTabs">
+                    <button class="bb-compat-tab active" data-group="O-">O-</button>
+                    <button class="bb-compat-tab" data-group="O+">O+</button>
+                    <button class="bb-compat-tab" data-group="A-">A-</button>
+                    <button class="bb-compat-tab" data-group="A+">A+</button>
+                    <button class="bb-compat-tab" data-group="B-">B-</button>
+                    <button class="bb-compat-tab" data-group="B+">B+</button>
+                    <button class="bb-compat-tab" data-group="AB-">AB-</button>
+                    <button class="bb-compat-tab" data-group="AB+">AB+</button>
+                </div>
+                <p id="bbCompatDesc" class="bb-compat-result-desc">Patients with <strong>O-</strong> (O Negative) can safely receive from:</p>
+                <div class="bb-compat-donors" id="bbCompatDonors"></div>
+                <p class="bb-compat-note">Green = safe donation. O- is the universal donor; AB+ is the universal recipient.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="bb-how-section">
+    <div class="bb-how-inner">
+        <h2>How Blood Bridge works</h2>
+        <div class="bb-how-grid">
+            <div class="bb-how-card">
+                <div class="bb-how-num">1</div>
+                <div class="bb-how-icon">🔔</div>
+                <h3>Post the request</h3>
+                <p>Patient, hospital, blood group, units, urgency. The intake form takes under a minute and pins the hospital on the map.</p>
+            </div>
+            <div class="bb-how-card">
+                <div class="bb-how-num">2</div>
+                <div class="bb-how-icon">📍</div>
+                <h3>Donors get geo-matched</h3>
+                <p>Eligible donors within 25 km can see the request on their dashboards.</p>
+            </div>
+            <div class="bb-how-card">
+                <div class="bb-how-num">3</div>
+                <div class="bb-how-icon">🩸</div>
+                <h3>Accept, pledge, fulfill</h3>
+                <p>Each acceptance adds one pledge. The requester can track progress until all donations are confirmed.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bb-testimonials-section">
+    <div class="bb-testimonials-inner">
+        <h2>Illustrative donor stories</h2>
+        <div class="bb-testimonials-grid">
+            <div class="bb-testimonial-card">
+                <p>"A critical O- request went out at 9 PM and three verified donors had accepted before 10. Blood Bridge compressed hours of phone calls into minutes."</p>
+                <div class="bb-testimonial-author">
+                    <strong>Dr. Kavitha Rao</strong>
+                    <span>Blood Bank Coordinator, Bengaluru</span>
+                </div>
+            </div>
+            <div class="bb-testimonial-card">
+                <p>"I keep my status on Active between donations. The dispatch pings are precise — right blood group, right distance, right hospital."</p>
+                <div class="bb-testimonial-author">
+                    <strong>Arjun Mehta</strong>
+                    <span>Regular donor · 4 donations</span>
+                </div>
+            </div>
+            <div class="bb-testimonial-card">
+                <p>"For my father's surgery we found two compatible donors within 6 km. The live units-progress view kept our whole family calm."</p>
+                <div class="bb-testimonial-author">
+                    <strong>Rita Krishnan</strong>
+                    <span>Family caregiver</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bb-cta-section">
+    <div class="bb-cta-inner">
+        <h2>Someone near you needs the exact blood you carry.</h2>
+        <p>Register and verify your email to open your donor dashboard.</p>
+        <div class="bb-cta-buttons">
+            <a href="/register.html" class="bb-cta-primary">Become a Donor</a>
+            <a href="/donors.html" class="bb-cta-outline">Browse Donors</a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bb-footer">
+    <div class="bb-footer-inner">
+        <div class="bb-footer-brand">
+            <div class="bb-footer-logo">
+                <div class="bb-nav-logo">🩸</div>
+                <span class="bb-nav-brand-name">Blood<span>Bridge</span></span>
+            </div>
+            <p>A portfolio simulation for donors, requesters and hospitals.</p>
+            <div class="bb-footer-phone">For demonstrations only</div>
+
+        </div>
+        <div class="bb-footer-col">
+            <h4>LIFESAVING TOOLS</h4>
+            <a href="/donors.html">Find Nearby Donors</a>
+            <a href="/post-request.html">Post Urgent Request</a>
+            <a href="/emergency.html">Emergency Bulletin</a>
+            <a href="/#compatibility">Compatibility Guide</a>
+        </div>
+        <div class="bb-footer-col">
+            <h4>FOR DONORS</h4>
+            <a href="/register.html">Become a Donor</a>
+            <a href="/donor-dashboard.html">Donor Dashboard</a>
+            <a href="/register.html">Eligibility &amp; Cooldown</a>
+            <a href="/register.html">Register Your Profile</a>
+        </div>
+        <div class="bb-footer-col">
+            <h4>FOR HOSPITALS</h4>
+            <a href="/hospital.html">Register Hospital</a>
+            <a href="/hospital-document.html">Upload Documents</a>
+            <a href="/admin-verification.html">Admin Verification</a>
+            <a href="/donor-dashboard.html">Donor Dashboard</a>
+        </div>
+    </div>
+    <div class="bb-footer-bottom">
+        Blood Bridge is a demonstration network built for awareness. For a real emergency, contact local emergency services.
+    </div>
+</footer>
+
+<script src="/js/navbar.js"></script>
+<script src="/js/home.js"></script>
+</body>
+</html>

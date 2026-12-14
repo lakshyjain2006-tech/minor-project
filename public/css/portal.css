@@ -1,0 +1,20 @@
+﻿:root{--bg:#f5f6fa;--card:white;--text:#152239;--muted:#53637b;--line:#dfe4ec;--red:#bc1938;--accent:#ba1435}
+:root.dark{--bg:#101725;--card:#1a2436;--line:#334056;--text:#f7f8fa;--muted:#bbc7de;--accent:#ff8098;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}
+main{width:min(1080px,92%);margin:24px auto 72px}.login{max-width:500px;margin-top:8vh}
+header,nav,.hero,.row,.buttons{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.hero,.row{justify-content:space-between}.hero{margin-top:44px}
+a{color:var(--accent);font-weight:650;text-decoration:none}a:hover{text-decoration:underline}
+.brand{color:var(--text);font-size:24px;letter-spacing:-1px;font-weight:850}.brand span,small,#notice{color:var(--accent)}
+small{font-weight:750;letter-spacing:1.6px}h1,h2,p{margin:4px 0 14px}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-1.5px}
+h2{font-size:20px}p{color:var(--muted)}section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,30px);margin:18px 0;overflow-wrap:anywhere}
+hr,.row{border:0;border-top:1px solid var(--line);padding:14px 0}hr{margin-top:24px}
+button,.action,input,select{font:inherit;border-radius:10px;padding:10px 15px;border:1px solid var(--line)}
+button,.action{font-weight:650;background:var(--red);color:white;cursor:pointer;border-color:transparent;margin:3px 0}
+.light,input,select{background:var(--bg);color:var(--text);border-color:var(--line)}.plain{background:transparent;color:var(--accent)}
+button:hover,.action:hover{filter:brightness(.92)}input,select{display:block;width:100%;margin:5px 0 16px}
+label{font-size:14px;font-weight:600}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.metric{background:var(--bg);padding:16px;border-radius:12px}.metric strong{display:block;font-size:24px}
+progress{accent-color:var(--red);max-width:100%}summary{cursor:pointer;font-weight:650;margin:12px 0}
+#notice:not(:empty){position:sticky;top:6px;background:var(--card);padding:12px;border-left:4px solid var(--accent);z-index:1}
+@media(max-width:600px){nav{font-size:14px}.action{width:100%;text-align:center}header,nav{gap:8px}}

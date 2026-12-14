@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodBridge | Emergency Bulletin Board</title>
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/emergency-board.css">
+</head>
+<body>
+
+<div class="bb-page">
+    <div class="bb-page-inner">
+
+        <div class="bb-page-header">
+            <h1>Emergency bulletin board</h1>
+            <p>Every public blood request on the bridge, live. Donors can open a request and respond in seconds.</p>
+        </div>
+
+        <!-- Status filter tabs -->
+        <div class="bb-status-tabs" id="statusTabs">
+            <button class="bb-status-tab active" data-status="open">All open</button>
+            <button class="bb-status-tab" data-status="critical">Critical &lt;2h</button>
+            <button class="bb-status-tab" data-status="urgent">Urgent &lt;12h</button>
+            <button class="bb-status-tab" data-status="routine">Routine &lt;48h</button>
+            <button class="bb-status-tab" data-status="fulfilled">Fulfilled</button>
+            <button class="bb-status-tab" data-status="all">Everything</button>
+        </div>
+
+        <!-- Filters row -->
+        <div class="bb-board-filters">
+            <div class="bb-filter-group">
+                <label>City</label>
+                <div class="bb-select-wrap">
+                    <select id="boardCity" data-city-select data-placeholder="any">
+                    </select>
+                    <svg class="bb-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+            </div>
+            <div class="bb-filter-group">
+                <label>Blood group</label>
+                <div class="bb-select-wrap">
+                    <select id="boardBloodGroup">
+                        <option value="">any</option>
+                        <option>O-</option><option>O+</option>
+                        <option>A-</option><option>A+</option>
+                        <option>B-</option><option>B+</option>
+                        <option>AB-</option><option>AB+</option>
+                    </select>
+                    <svg class="bb-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+            </div>
+            <div class="bb-filter-group">
+                <label>Search</label>
+                <div class="bb-search-wrap">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" id="boardSearch" placeholder="Hospital, patient, city...">
+                </div>
+            </div>
+        </div>
+
+        <!-- Cards grid -->
+        <div class="bb-board-grid" id="boardGrid">
+            <div class="bb-board-loading" id="boardLoading">Loading requests...</div>
+        </div>
+
+    </div>
+</div>
+
+<script src="/js/navbar.js"></script>
+<script src="/js/cities.js"></script>
+<script src="/js/emergency-board.js"></script>
+</body>
+</html>

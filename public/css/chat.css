@@ -1,0 +1,38 @@
+:host{all:initial;position:fixed;right:max(20px,env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));z-index:2000;font:14px/1.5 Inter,system-ui,sans-serif;color:#202639}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+button,input{font:inherit}
+button{border:0;cursor:pointer;background:none;color:inherit;font-weight:600;border-radius:24px;padding:8px 12px}
+button:focus-visible,a:focus-visible{outline:3px solid #5389ec;outline-offset:2px}
+#launch,section{box-shadow:0 10px 38px #2408172b,0 2px 6px #24081712}
+#launch{display:flex;align-items:center;gap:9px;border-radius:32px;padding:14px 19px;background:#cf1735;color:white}
+#launch:hover,form button:hover{background:#ac122d}
+section{display:flex;flex-direction:column;background:white;width:min(370px,100vw - 40px);height:min(505px,100dvh - 48px - env(safe-area-inset-bottom));border-radius:22px;overflow:hidden;border:1px solid #eee}
+header{display:flex;align-items:center;padding:16px 12px 16px 20px;background:linear-gradient(115deg,#ba102d,#e01f3c);color:white}
+header div{flex:1}
+strong{font-size:18px;letter-spacing:-.5px}
+small{display:block;font-size:12px}
+header button:hover{background:#ffffff25}
+#close{font-size:26px;line-height:1}
+#reset{font-size:12px}
+#log{flex:1;overflow:auto;overscroll-behavior:contain;padding:18px 15px;background:#f7f8fb}
+.bot,.user{width:fit-content;max-width:91%;margin-bottom:12px;border-radius:16px;padding:11px 14px;overflow-wrap:anywhere}
+.bot{background:white;border:1px solid #e9eaf0;border-bottom-left-radius:4px}
+.user{margin-left:auto;color:white;background:#c31733;border-bottom-right-radius:4px}
+a{display:block;color:#bc1531;font-weight:650;margin-top:7px;text-decoration:none}
+a:hover{text-decoration:underline}
+.choices{display:flex;flex-wrap:wrap;gap:7px}
+.choices button{font-size:13px;border:1px solid #f4bdc6;color:#b11430;background:white}
+.choices button:hover{background:#fff0f2}
+form{display:flex;gap:6px;align-items:center;margin:12px 14px 0;padding:5px 5px 5px 14px;border:1px solid #dddfe6;border-radius:25px}
+form:focus-within{border-color:#d02240}
+input{min-width:0;flex:1;border:0;outline:0;color:inherit;background:transparent}
+form button{background:#cf1735;color:white;font-size:22px;line-height:1;width:38px;height:38px;padding:0}
+footer{text-align:center;color:#606779;padding:7px;font-size:11px}
+@media(max-width:600px){
+    :host{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}
+    #launch{padding:14px}
+    #launch span{display:none}
+    section{width:calc(100vw - 24px)}
+    input{font-size:16px}
+}

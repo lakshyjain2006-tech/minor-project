@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodBridge | Find Donors</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/donors.css">
+<script src="/js/firebase-config.js"></script><script src="/js/session.js"></script>
+</head>
+<body>
+
+<div class="bb-page">
+    <div class="bb-page-inner">
+
+        <!-- Page header -->
+        <div class="bb-page-header">
+            <h1>Find nearby donors</h1>
+            <p>Filter by blood compatibility, distance, and live availability. Click <strong>Search</strong> to reveal donors and their locations on the map.</p>
+        </div>
+
+        <!-- Filter card -->
+        <div class="bb-filter-card">
+
+            <!-- Blood group tabs -->
+            <div class="bb-group-tabs" id="groupTabs">
+                <button class="bb-group-tab active" data-group="all">All groups</button>
+                <button class="bb-group-tab" data-group="O-">O-</button>
+                <button class="bb-group-tab" data-group="O+">O+</button>
+                <button class="bb-group-tab" data-group="A-">A-</button>
+                <button class="bb-group-tab" data-group="A+">A+</button>
+                <button class="bb-group-tab" data-group="B-">B-</button>
+                <button class="bb-group-tab" data-group="B+">B+</button>
+                <button class="bb-group-tab" data-group="AB-">AB-</button>
+                <button class="bb-group-tab" data-group="AB+">AB+</button>
+            </div>
+
+            <!-- Dropdowns row -->
+            <div class="bb-filter-row">
+                <div class="bb-filter-group">
+                    <label>City</label>
+                    <div class="bb-select-wrap">
+                        <select id="filterCity" data-city-select data-placeholder="any"></select>
+                        <svg class="bb-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                </div>
+                <div class="bb-filter-group">
+                    <label>Availability</label>
+                    <div class="bb-select-wrap">
+                        <select id="filterAvail">
+                            <option value="available">available</option>
+                            <option value="all">all</option>
+                        </select>
+                        <svg class="bb-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                </div>
+                <div class="bb-filter-group">
+                    <label>Search radius</label>
+                    <div class="bb-select-wrap">
+                        <select id="filterRadius">
+                            <option value="10">10 km</option>
+                            <option value="25" selected>25 km</option>
+                            <option value="50">50 km</option>
+                            <option value="100">100 km</option>
+                        </select>
+                        <svg class="bb-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                </div>
+                <div class="bb-filter-group">
+                    <label>Donor name</label>
+                    <div class="bb-search-wrap">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="text" id="filterName" placeholder="Search by name">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Toggle + actions row -->
+            <div class="bb-toggle-row">
+                <label class="bb-toggle-label" id="exactMatchLabel">
+                    <input type="checkbox" id="exactMatch"> Exact match only
+                </label>
+                <label class="bb-toggle-label checked" id="includeCompatLabel">
+                    <input type="checkbox" id="includeCompat" checked> Include compatible types
+                </label>
+
+                <!-- GPS button -->
+                <button class="bb-location-btn" id="useMyLocation">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg>
+                    Use my location
+                </button>
+                <span class="bb-location-hint" id="locationHint">Use your location to see approximate straight-line distances.</span>
+
+                <!-- Search button -->
+                <button class="bb-search-btn" id="searchBtn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    Search
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Pre-search placeholder -->
+        <div class="bb-presearch" id="presearch">
+            <div class="bb-presearch-icon">🩸</div>
+            <div class="bb-presearch-title">Set your filters and click Search</div>
+            <div class="bb-presearch-sub">Donor names and locations stay private until you search.</div>
+        </div>
+
+        <!-- Results layout (hidden until search) -->
+        <div class="bb-results-layout" id="resultsLayout" style="display:none;">
+
+            <!-- Left col: map + list -->
+            <div class="bb-results-left">
+
+                <!-- Map -->
+                <div class="bb-map-wrap">
+                    <div id="donorMap"></div>
+                    <div class="bb-map-legend">
+                        <span class="bb-legend-dot" style="background:#e01f3c;"></span> Donor location
+                        <span class="bb-legend-dot" style="background:#2563eb; margin-left:12px;"></span> You
+                    </div>
+                </div>
+
+                <!-- Donor list -->
+                <div class="bb-donor-list" id="donorList">
+                    <div class="bb-loading" id="donorLoading" style="display:none;">Searching...</div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="bb-results-sidebar">
+                <div class="bb-sidebar-card">
+                    <div class="bb-sidebar-header">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                        Search summary
+                    </div>
+                    <div class="bb-sidebar-value" id="sidebarCount">—</div>
+                    <div class="bb-sidebar-sub">donors found</div>
+                </div>
+                <div class="bb-sidebar-card" id="locationCard" style="display:none;">
+                    <div class="bb-sidebar-header">📍 Your location</div>
+                    <div class="bb-sidebar-desc" id="locationCardText">—</div>
+                </div>
+                <div class="bb-sidebar-card">
+                    <div class="bb-sidebar-header">Compatibility guide</div>
+                    <div class="bb-sidebar-desc">With a group selected, only compatible donors are shown.</div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/js/navbar.js"></script>
+<script src="/js/cities.js"></script>
+<script defer src="/js/donors.js"></script>
+
+<!-- =============================================
+     REQUEST MODAL
+     ============================================= -->
+<div class="bb-modal-backdrop" id="reqModalBackdrop">
+    <div class="bb-modal" id="reqModal" role="dialog" aria-modal="true" aria-labelledby="reqModalTitle">
+
+        <!-- Header -->
+        <div class="bb-modal-header">
+            <div class="bb-modal-donor-info" id="reqDonorInfo">
+                <div class="bb-modal-avatar" id="reqAvatar">?</div>
+                <div>
+                    <div class="bb-modal-donor-name" id="reqDonorName">—</div>
+                    <div class="bb-modal-donor-meta" id="reqDonorMeta">—</div>
+                </div>
+            </div>
+            <button class="bb-modal-close" id="reqModalClose" aria-label="Close">✕</button>
+        </div>
+
+        <!-- Body -->
+        <div class="bb-modal-body">
+            <h2 id="reqModalTitle">Post a blood request for this donor</h2>
+            <p class="bb-modal-sub">One unit, for a hospital near the donor city centre.</p>
+
+            <div class="bb-modal-form">
+                <div class="bb-mf-group">
+                    <label>Patient name <span class="bb-req-star">*</span></label>
+                    <input type="text" id="mPatientName" placeholder="e.g. Ravi Kumar">
+                </div>
+
+                <div class="bb-mf-row">
+                    <div class="bb-mf-group">
+                        <label>Hospital <span class="bb-req-star">*</span></label>
+                        <input type="text" id="mHospital" placeholder="e.g. Apollo Hospital">
+                    </div>
+                    <div class="bb-mf-group">
+                        <label>Units needed</label>
+                        <div class="bb-mf-units">
+                            <button type="button" id="mUnitMinus">−</button>
+                            <span id="mUnitVal">1</span>
+                            <button type="button" disabled title="One unit per direct request" id="mUnitPlus">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bb-mf-group">
+                    <label>Urgency</label>
+                    <div class="bb-mf-urgency" id="mUrgencyTabs">
+                        <button type="button" class="bb-mf-utab active" data-u="CRITICAL">🔴 Critical &lt;2h</button>
+                        <button type="button" class="bb-mf-utab" data-u="URGENT">🟡 Urgent &lt;12h</button>
+                        <button type="button" class="bb-mf-utab" data-u="ROUTINE">🔵 Routine &lt;48h</button>
+                    </div>
+                </div>
+
+                <div class="bb-mf-group">
+                    <label>Your contact number <span class="bb-req-star">*</span></label>
+                    <input type="tel" id="mPhone" placeholder="10-digit mobile" maxlength="10" inputmode="numeric">
+                </div>
+
+                <div id="mError" class="bb-mf-error" style="display:none;"></div>
+
+                <button class="bb-mf-submit" id="mSubmitBtn">
+                    Send request to this donor
+                </button>
+
+                <p class="bb-mf-note">
+Only this donor can respond. Use Post a request to reach multiple donors.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

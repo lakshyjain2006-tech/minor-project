@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Blood-Bridge | Hospital Registration
+    </title>
+
+
+    <!-- Leaflet CSS -->
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+
+    <!-- Navbar CSS -->
+
+    <link rel="stylesheet" href="/css/navbar.css">
+
+
+    <!-- Hospital CSS -->
+
+    <link
+        rel="stylesheet"
+        href="/css/hospital.css"
+    >
+
+<script src="/js/firebase-config.js"></script><script src="/js/session.js"></script>
+</head>
+
+
+<body>
+
+
+    <!-- =====================================
+         HEADER
+    ====================================== -->
+
+    <header class="hospital-header">
+
+        <div class="header-content">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    🩸
+                </div>
+
+                <div>
+
+                    <h1>
+                        Blood-Bridge
+                    </h1>
+
+                    <p>
+                        Hospital Registration
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================
+         MAIN
+    ====================================== -->
+
+    <main class="hospital-container">
+
+
+        <!-- =====================================
+             REGISTRATION CARD
+        ====================================== -->
+
+        <section
+            class="registration-card"
+            id="registrationCard"
+        >
+
+
+            <div class="card-heading">
+
+                <span class="heading-icon">
+                    🏥
+                </span>
+
+                <div>
+
+                    <h2>
+                        Register Your Hospital
+                    </h2>
+
+                    <p>
+                        Join Blood-Bridge to coordinate
+                        emergency blood requirements.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =====================================
+                 FORM
+            ====================================== -->
+
+            <form
+                id="hospitalForm"
+                novalidate
+            >
+
+
+                <!-- =================================
+                     HOSPITAL INFORMATION
+                ================================== -->
+
+                <div class="section-title">
+
+                    <span>
+                        1
+                    </span>
+
+                    <div>
+
+                        <h3>
+                            Hospital Information
+                        </h3>
+
+                        <p>
+                            Enter your official hospital details.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="form-grid">
+
+
+                    <!-- Hospital Name -->
+
+                    <div class="form-group full-width">
+
+                        <label for="hospitalName">
+
+                            Hospital Name
+
+                            <span class="required">
+                                *
+                            </span>
+
+                        </label>
+
+                        <input
+                            type="text"
+                            id="hospitalName"
+                            placeholder="Enter hospital name"
+                            autocomplete="organization"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- Registration Number -->
+
+                    <div class="form-group">
+
+                        <label for="registrationNumber">
+
+                            Hospital Registration / License Number
+
+                            <span class="required">
+                                *
+                            </span>
+
+                        </label>
+
+                        <input
+                            type="text"
+                            id="registrationNumber"
+                            placeholder="e.g. HOSP-IND-001"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- City -->
+
+                    <div class="form-group">
+
+                        <label for="city">
+
+                            City
+
+                            <span class="required">
+                                *
+                            </span>
+
+                        </label>
+
+                        <div style="position:relative;">
+                            <select
+                                id="city"
+                                data-city-select
+                                data-placeholder="Select city"
+                                style="width:100%;padding:12px 32px 12px 14px;border:1px solid #ccc;border-radius:7px;font-size:14px;appearance:none;outline:none;background:#fff;cursor:pointer;"
+                                required
+                            ></select>
+                            <svg style="position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;color:#888;" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Phone -->
+
+                    <div class="form-group">
+
+                        <label for="phone">
+
+                            Official Contact Number
+
+                            <span class="required">
+                                *
+                            </span>
+
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            placeholder="10-digit mobile number"
+                            maxlength="10"
+                            inputmode="numeric"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- Email -->
+
+                    <div class="form-group">
+
+                        <label for="email">
+
+                            Official Email
+
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="hospital@example.com"
+                            autocomplete="email"
+                        >
+
+                    </div>
+
+
+
+                    <!-- Address -->
+
+                    <div class="form-group full-width">
+
+                        <label for="address">
+
+                            Hospital Address
+
+                            <span class="required">
+                                *
+                            </span>
+
+                        </label>
+
+                        <textarea
+                            id="address"
+                            rows="3"
+                            placeholder="Enter complete hospital address"
+                            required
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================
+                     LOCATION
+                ================================== -->
+
+                <div class="section-title">
+
+                    <span>
+                        2
+                    </span>
+
+                    <div>
+
+                        <h3>
+                            Hospital Location
+                        </h3>
+
+                        <p>
+                            Select the exact hospital location
+                            for emergency matching.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="location-box">
+
+
+                    <div class="location-search">
+
+                        <input
+                            type="text"
+                            id="locationSearch"
+                            placeholder="🔎 Search hospital, area or address..."
+                            autocomplete="off"
+                        >
+
+                        <div
+                            id="searchSuggestions"
+                            class="search-suggestions"
+                        ></div>
+
+                    </div>
+
+
+
+                    <button
+                        type="button"
+                        id="locationButton"
+                        class="location-button"
+                    >
+                        📍 Use My Location
+                    </button>
+
+
+
+                    <div
+                        id="locationStatus"
+                        class="location-status"
+                    >
+                        Location not selected
+                    </div>
+
+
+
+                    <div
+                        id="hospitalMap"
+                        class="hospital-map"
+                    ></div>
+
+
+                </div>
+
+
+
+                <!-- =================================
+                     BLOOD BANK
+                ================================== -->
+
+                <div class="section-title">
+
+                    <span>
+                        3
+                    </span>
+
+                    <div>
+
+                        <h3>
+                            Blood Bank Information
+                        </h3>
+
+                        <p>
+                            Tell us whether your hospital
+                            has an in-house blood bank.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="blood-bank-box">
+
+
+                    <div class="form-group">
+
+                        <label>
+
+                            Blood Bank Available?
+
+                            <span class="required">
+                                *
+                            </span>
+
+                        </label>
+
+
+                        <div class="radio-group">
+
+
+                            <label class="radio-option">
+
+                                <input
+                                    type="radio"
+                                    name="bloodBankAvailable"
+                                    value="true"
+                                    checked
+                                >
+
+                                <span>
+                                    Yes
+                                </span>
+
+                            </label>
+
+
+                            <label class="radio-option">
+
+                                <input
+                                    type="radio"
+                                    name="bloodBankAvailable"
+                                    value="false"
+                                >
+
+                                <span>
+                                    No
+                                </span>
+
+                            </label>
+
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div
+                        class="form-group"
+                        id="bloodBankContactGroup"
+                    >
+
+                        <label for="bloodBankContact">
+
+                            Blood Bank Contact Number
+
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="bloodBankContact"
+                            placeholder="10-digit blood bank contact"
+                            maxlength="10"
+                            inputmode="numeric"
+                        >
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =================================
+                     INFORMATION NOTICE
+                ================================== -->
+
+                <div class="verification-notice">
+
+                    <div class="notice-icon">
+                        🔐
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Verification Required
+                        </strong>
+
+                        <p>
+                            Your hospital registration will
+                            initially be marked as
+                            <b>Pending</b>. An authorized
+                            Blood-Bridge administrator will
+                            verify the submitted information
+                            before the hospital can use
+                            hospital-side emergency features.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================
+                     ERROR
+                ================================== -->
+
+                <div
+                    id="formError"
+                    class="form-message error-message"
+                ></div>
+
+
+
+                <!-- =================================
+                     SUBMIT
+                ================================== -->
+
+                <button
+                    type="submit"
+                    id="submitButton"
+                    class="submit-button"
+                >
+
+                    🏥 Register Hospital
+
+                </button>
+
+
+            </form>
+
+
+        </section>
+
+
+
+        <!-- =====================================
+             SUCCESS CARD
+        ====================================== -->
+
+        <section
+            id="successCard"
+            class="success-card hidden"
+        >
+
+            <div class="success-icon">
+                ✅
+            </div>
+
+            <h2>
+                Hospital Registered Successfully
+            </h2>
+
+            <p>
+                Your hospital has been registered and
+                submitted for verification.
+            </p>
+
+
+            <div class="hospital-id-box">
+
+                <span>
+                    Hospital ID
+                </span>
+
+                <strong id="hospitalId">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="pending-box">
+
+                🕐
+
+                <div>
+
+                    <strong>
+                        Verification Pending
+                    </strong>
+
+                    <p>
+                        Your hospital will be reviewed by
+                        an authorized administrator.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                id="registerAnotherButton"
+                class="secondary-button"
+            >
+                Register Another Hospital
+            </button>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================
+         LEAFLET JS
+    ====================================== -->
+
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    ></script>
+
+
+    <!-- Hospital JS -->
+
+    <script src="/js/cities.js"></script>
+
+    <script
+        src="/js/hospital.js"
+    ></script>
+
+    <!-- Navbar JS -->
+
+    <script src="/js/navbar.js"></script>
+
+
+</body>
+
+</html>

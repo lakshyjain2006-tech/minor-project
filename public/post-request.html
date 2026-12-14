@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodBridge | Post Blood Request</title>
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/post-request.css">
+<script src="/js/firebase-config.js"></script><script src="/js/session.js"></script>
+</head>
+<body>
+
+<!-- Warning banner -->
+<div class="bb-warning-banner">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+    For immediate trauma, call ambulance <strong>108 / 102</strong> first — this form alerts nearby donors, it is not an ambulance service.
+</div>
+
+<div class="bb-page">
+    <div class="bb-post-inner">
+
+        <div class="bb-page-header">
+            <h1>Post an emergency blood request</h1>
+            <p>No sign-in required. Use fictional details only. Track guest requests in this browser for up to 7 days.</p>
+        </div>
+
+        <section id="guestRequests" class="bb-prematch-card" hidden>
+            <div class="bb-prematch-header">Guest requests on this browser
+                <button type="button" id="refreshGuest">Refresh</button>
+            </div>
+            <div id="guestList" aria-live="polite"></div>
+        </section>
+
+        <!-- Donor context banner — shown when arriving from a donor's Request button -->
+        <div class="bb-donor-context-banner" id="donorContextBanner" style="display:none;">
+            <div class="bb-donor-context-left">
+                <div class="bb-donor-context-avatar" id="ctxAvatar">?</div>
+                <div>
+                    <div class="bb-donor-context-name" id="ctxName">—</div>
+                    <div class="bb-donor-context-sub" id="ctxSub">—</div>
+                </div>
+            </div>
+            <a href="/donors.html" class="bb-donor-context-change">← Change donor</a>
+        </div>
+
+        <div class="bb-post-layout">
+            <!-- Main form -->
+            <div class="bb-post-form-card">
+                <form id="postForm">
+                    <div class="bb-form-group">
+                        <label>Patient name</label>
+                        <input type="text" id="pPatientName" placeholder="e.g. Rohan Desai">
+                    </div>
+
+                    <div class="bb-form-row-2">
+                        <div class="bb-form-group">
+                            <label>Age <span class="bb-opt">(optional)</span></label>
+                            <input type="number" id="pAge" placeholder="34" min="1" max="120">
+                        </div>
+                        <div class="bb-form-group">
+                            <label>Gender <span class="bb-opt">(optional)</span></label>
+                            <div class="bb-select-wrap">
+                                <select id="pGender">
+                                    <option value="">Prefer not to say</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                                <svg class="bb-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bb-form-group">
+                        <label>Blood group needed</label>
+                        <div class="bb-blood-grid" id="pBloodGrid">
+                            <button type="button" class="bb-blood-btn" data-group="O-">O-</button>
+                            <button type="button" class="bb-blood-btn" data-group="O+">O+</button>
+                            <button type="button" class="bb-blood-btn" data-group="A-">A-</button>
+                            <button type="button" class="bb-blood-btn" data-group="A+">A+</button>
+                            <button type="button" class="bb-blood-btn" data-group="B-">B-</button>
+                            <button type="button" class="bb-blood-btn" data-group="B+">B+</button>
+                            <button type="button" class="bb-blood-btn" data-group="AB-">AB-</button>
+                            <button type="button" class="bb-blood-btn" data-group="AB+">AB+</button>
+                        </div>
+                    </div>
+
+                    <div class="bb-form-group">
+                        <label>Units needed</label>
+                        <div class="bb-units-row">
+                            <button type="button" class="bb-unit-btn" id="unitMinus">−</button>
+                            <span class="bb-unit-val" id="unitVal">1</span>
+                            <button type="button" class="bb-unit-btn" id="unitPlus">+</button>
+                        </div>
+                    </div>
+
+                    <div class="bb-form-row-2">
+                        <div class="bb-form-group">
+                            <label>Hospital</label>
+                            <datalist id="verifiedHospital"></datalist>
+                            <input type="text" id="pHospital" list="verifiedHospital" placeholder="e.g. Fortis Hospital, Bannerghatta">
+                        </div>
+                        <div class="bb-form-group">
+                            <label>Ward / room <span class="bb-opt">(optional)</span></label>
+                            <input type="text" id="pWard" placeholder="e.g. ICU 204">
+                        </div>
+                    </div>
+
+                    <div class="bb-form-group">
+                        <label>City</label>
+                        <div class="bb-select-wrap">
+                            <select id="pCity" data-city-select data-placeholder="" data-default="Bengaluru">
+                            </select>
+                            <svg class="bb-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                        </div>
+                    </div>
+
+                    <div class="bb-form-group">
+                        <label>Urgency</label>
+                        <div class="bb-urgency-tabs" id="urgencyTabs">
+                            <button type="button" class="bb-urgency-tab active" data-urgency="CRITICAL">🔴 Critical &lt;2h</button>
+                            <button type="button" class="bb-urgency-tab" data-urgency="URGENT">🟡 Urgent &lt;12h</button>
+                            <button type="button" class="bb-urgency-tab" data-urgency="ROUTINE">🔵 Routine &lt;48h</button>
+                        </div>
+                    </div>
+
+                    <div class="bb-form-group">
+                        <label>Contact phone</label>
+                        <input type="tel" id="pPhone" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric">
+                    </div>
+
+                    <div id="postError" class="bb-step-error" style="display:none;"></div>
+
+                    <button type="submit" class="bb-post-submit-btn" id="postSubmitBtn">Post emergency request</button>
+                </form>
+            </div>
+
+            <!-- Sidebar: live pre-match -->
+            <div class="bb-post-sidebar">
+                <div class="bb-prematch-card">
+                    <div class="bb-prematch-header">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                        Live pre-match preview
+                        <span class="bb-live-dot" style="margin-left:auto;"></span>
+                    </div>
+                    <div class="bb-prematch-body" id="prematchBody">
+                        Pick a blood group to preview how many donors could be alerted.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="bb-toast-post" id="postToast" style="display:none;"></div>
+
+<script src="/js/navbar.js"></script>
+<script src="/js/cities.js"></script>
+<script src="/js/post-request.js"></script>
+</body>
+</html>

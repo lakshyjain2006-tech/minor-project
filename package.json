@@ -1,0 +1,26 @@
+{
+  "name": "blood-bridge-2.0",
+  "version": "1.0.0",
+  "description": "Real-time emergency blood donor matching system",
+  "main": "src/server.js",
+  "scripts": {
+    "demo": "node demo.js",
+    "test": "node --test",
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "firebase-admin": "^14.4.0",
+    "geofire-common": "^6.0.0",
+    "multer": "^2.4.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

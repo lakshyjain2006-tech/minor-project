@@ -1,0 +1,209 @@
+/* =============================================
+   BLOOD-BRIDGE — EMERGENCY BULLETIN BOARD
+   ============================================= */
+
+@import url('./vars.css');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font); background: var(--bg); color: var(--text-primary); min-height: 100vh; }
+
+.bb-page { padding: 40px 0; }
+.bb-page-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+.bb-page-header { margin-bottom: 24px; }
+.bb-page-header h1 { font-size: 28px; font-weight: 800; letter-spacing: -.5px; margin-bottom: 6px; }
+.bb-page-header p { font-size: 14px; color: var(--text-secondary); }
+
+/* Status tabs */
+.bb-status-tabs {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+.bb-status-tab {
+    padding: 7px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    background: var(--surface);
+    font-size: 13px;
+    font-weight: 600;
+    font-family: var(--font);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all var(--t);
+}
+.bb-status-tab:hover { border-color: var(--red); color: var(--red); }
+.bb-status-tab.active { background: var(--red); border-color: var(--red); color: #fff; }
+
+/* Filters */
+.bb-board-filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr 2fr;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+.bb-filter-group label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+}
+.bb-select-wrap { position: relative; display: flex; align-items: center; }
+.bb-select-wrap select {
+    width: 100%;
+    padding: 9px 30px 9px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-sm);
+    font-size: 13.5px;
+    font-family: var(--font);
+    color: var(--text-primary);
+    background: var(--surface);
+    appearance: none;
+    outline: none;
+    cursor: pointer;
+    transition: border-color var(--t);
+}
+.bb-select-wrap select:focus { border-color: var(--red); }
+.bb-chevron { position: absolute; right: 10px; color: var(--text-muted); pointer-events: none; }
+.bb-search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-sm);
+    padding: 0 12px;
+    background: var(--surface);
+    transition: border-color var(--t);
+}
+.bb-search-wrap:focus-within { border-color: var(--red); }
+.bb-search-wrap svg { color: var(--text-muted); flex-shrink: 0; }
+.bb-search-wrap input {
+    border: none;
+    outline: none;
+    padding: 9px 0;
+    font-size: 13.5px;
+    font-family: var(--font);
+    color: var(--text-primary);
+    width: 100%;
+    background: transparent;
+}
+.bb-search-wrap input::placeholder { color: var(--text-muted); }
+
+/* Grid */
+.bb-board-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+.bb-board-loading {
+    grid-column: 1/-1;
+    padding: 60px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+.bb-board-empty {
+    grid-column: 1/-1;
+    padding: 60px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* Request card */
+.bb-req-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: box-shadow var(--t);
+}
+.bb-req-card:hover { box-shadow: var(--shadow-md); }
+.bb-req-card.urgent-critical { border-left: 4px solid var(--critical-text); }
+.bb-req-card.urgent-urgent { border-left: 4px solid var(--urgent-text); }
+.bb-req-card.urgent-routine { border-left: 4px solid var(--routine-text); }
+
+.bb-req-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.bb-req-top-left { display: flex; align-items: center; gap: 8px; }
+.bb-req-blood {
+    padding: 3px 10px;
+    background: var(--red-light);
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 5px;
+}
+.bb-urgency-badge {
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .3px;
+}
+.bb-urgency-badge.CRITICAL { background: var(--critical-bg); color: var(--critical-text); }
+.bb-urgency-badge.URGENT { background: var(--urgent-bg); color: var(--urgent-text); }
+.bb-urgency-badge.ROUTINE { background: var(--routine-bg); color: var(--routine-text); }
+.bb-req-time { font-size: 11.5px; color: var(--text-muted); white-space: nowrap; }
+
+.bb-req-patient { font-size: 15px; font-weight: 700; color: var(--text-primary); }
+.bb-req-hospital {
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+}
+
+.bb-req-progress { display: flex; flex-direction: column; gap: 4px; }
+.bb-req-progress-label { font-size: 11.5px; color: var(--text-muted); }
+.bb-req-progress-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+}
+.bb-req-progress-fill {
+    height: 100%;
+    background: var(--red);
+    border-radius: 2px;
+    transition: width .4s ease;
+}
+
+.bb-req-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 4px;
+}
+.bb-req-meta { font-size: 11.5px; color: var(--text-muted); }
+.bb-view-btn {
+    padding: 8px 16px;
+    background: var(--red);
+    color: #fff;
+    border: none;
+    border-radius: var(--r-sm);
+    font-size: 12.5px;
+    font-weight: 700;
+    font-family: var(--font);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background var(--t);
+}
+.bb-view-btn:hover { background: var(--red-dark); }
+
+@media (max-width: 900px) { .bb-board-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) {
+    .bb-board-grid { grid-template-columns: 1fr; }
+    .bb-board-filters { grid-template-columns: 1fr; }
+}

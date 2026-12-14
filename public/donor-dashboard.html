@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodBridge | Donor Dashboard</title>
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/donor-dashboard.css">
+</head>
+<body>
+
+<!-- Dashboard (shown after login) -->
+<div class="bb-page bb-dashboard" id="dashboardWrap" style="display:none;">
+    <div class="bb-dash-inner">
+
+        <!-- Profile banner -->
+        <div class="bb-profile-banner" id="profileBanner">
+            <div class="bb-profile-left">
+                <div class="bb-profile-avatar" id="profileAvatar">?</div>
+                <div class="bb-profile-info">
+                    <div class="bb-profile-name" id="profileName">—</div>
+                    <div class="bb-profile-sub" id="profileSub">—</div>
+                </div>
+            </div>
+            <div class="bb-profile-actions">
+                <button class="bb-status-active" id="statusActive">Active &amp; On-Call</button>
+                <button class="bb-status-break" id="statusBreak">Taking a Break</button>
+            </div>
+        </div>
+
+        <!-- Quick actions -->
+        <div class="bb-quick-actions">
+            <button class="bb-quick-btn" id="verifyPhone">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.42C1.6 2.5 2.19 1.63 3 1.5h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16v.92z"/></svg>
+                My profile
+            </button>
+            <button class="bb-quick-btn" id="logDonation">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                Donation history
+            </button>
+            <button class="bb-quick-btn" id="switchProfile">Switch profile</button>
+        </div>
+
+        <!-- Two-col layout -->
+        <div class="bb-dash-grid">
+            <!-- Left: dispatches -->
+            <div class="bb-dispatch-card">
+                <div class="bb-card-header">
+                    Incoming emergency dispatches
+                    <span class="bb-live-dot" style="margin-left:4px;"></span>
+                </div>
+                <div class="bb-dispatch-body" id="dispatchBody">
+                    <div class="bb-dispatch-empty">
+                        No dispatches yet. When a compatible emergency posts near you, it appears here within seconds.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: stats card -->
+            <div class="bb-stats-col">
+                <div class="bb-stats-card">
+                    <div class="bb-stats-blood-badge" id="statsBadge">?</div>
+                    <div class="bb-stats-name" id="statsName">—</div>
+                    <div class="bb-stats-unverified" id="statsVerified">Checking status</div>
+                    <div class="bb-stats-row">
+                        <div class="bb-stats-item">
+                            <div class="bb-stats-label">Donations</div>
+                            <div class="bb-stats-val" id="statsDonations">0</div>
+                        </div>
+                        <div class="bb-stats-item">
+                            <div class="bb-stats-label">Pledges</div>
+                            <div class="bb-stats-val" id="statsLives">0</div>
+                        </div>
+                        <div class="bb-stats-item">
+                            <div class="bb-stats-label">Member since</div>
+                            <div class="bb-stats-val" id="statsSince">—</div>
+                        </div>
+                    </div>
+                    <div class="bb-stats-eligible" id="statsEligible">Checking availability</div>
+                    <a href="/emergency.html" class="bb-stats-browse">Browse who needs help</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast -->
+<div class="bb-toast" id="bbToast" style="display:none;"></div>
+
+<script src="/js/navbar.js"></script>
+<script src="/js/firebase-config.js"></script>
+<script src="/js/session.js"></script>
+<script src="/js/donor-dashboard-new.js"></script>
+</body>
+</html>
