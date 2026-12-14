@@ -207,3 +207,10 @@ body { font-family: var(--font); background: var(--bg); color: var(--text-primar
     .bb-board-grid { grid-template-columns: 1fr; }
     .bb-board-filters { grid-template-columns: 1fr; }
 }
+
+.bb-board-grid > *, .bb-board-filters > * { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+    .bb-page { padding-block: 24px; }
+    .bb-status-tab, .bb-view-btn { min-height: 42px; padding-inline: 12px; }
+    .bb-board-filters { grid-template-columns: minmax(0,1fr); gap: 12px; }
+}

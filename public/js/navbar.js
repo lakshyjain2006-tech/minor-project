@@ -86,32 +86,33 @@
         burger.setAttribute('aria-label', 'Toggle navigation');
         burger.innerHTML = '<span></span><span></span><span></span>';
 
-        burger.addEventListener('click', function () {
-            burger.classList.toggle('open');
-            ul.classList.toggle('open');
-            actions.classList.toggle('open');
-        });
-
-        ul.addEventListener('click', function (e) {
-            if (e.target.tagName === 'A') {
-                burger.classList.remove('open');
-                ul.classList.remove('open');
-                actions.classList.remove('open');
+        const menu = document.createElement('div');
+        menu.id = 'bb-navigation';
+        menu.className = 'bb-nav-menu';
+        burger.type = 'button';
+        burger.setAttribute('aria-controls',menu.id);
+        burger.setAttribute('aria-expanded','false');
+        function setOpen(open) {
+            burger.setAttribute('aria-expanded',String(open));
+            burger.classList.toggle('open',open);
+            menu.classList.toggle('open',open);
+        }
+        burger.addEventListener('click',()=>setOpen(!menu.classList.contains('open')));
+        menu.addEventListener('click',e=>{if(e.target.closest('a')) setOpen(false)});
+        nav.addEventListener('keydown',e=>{
+            if(e.key==='Escape' && menu.classList.contains('open')){
+                setOpen(false);
+                burger.focus();
             }
         });
-
-        actions.addEventListener('click', function (e) {
-            if (e.target.tagName === 'A') {
-                burger.classList.remove('open');
-                ul.classList.remove('open');
-                actions.classList.remove('open');
-            }
+        nav.addEventListener('focusout',e=>{
+            if(e.relatedTarget && !nav.contains(e.relatedTarget)) setOpen(false);
         });
-
+        menu.appendChild(ul);
+        menu.appendChild(actions);
         inner.appendChild(brand);
-        inner.appendChild(ul);
-        inner.appendChild(actions);
         inner.appendChild(burger);
+        inner.appendChild(menu);
         nav.appendChild(inner);
 
         return nav;
@@ -119,6 +120,10 @@
 
     function inject() {
         const navbar = buildNavbar();
+        document.body.addEventListener?.('click',e=>{
+            const burger=navbar.querySelector('.bb-nav-hamburger.open');
+            if(burger && !navbar.contains(e.target)) burger.click();
+        });
         const chat = document.createElement('script');
         chat.src = '/js/chat.js';
         if (typeof BB_CITIES === 'undefined') {

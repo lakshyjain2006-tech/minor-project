@@ -573,3 +573,26 @@ body { font-family: var(--font); background: var(--bg); color: var(--text-primar
     font-size: 13px;
     font-weight: 600;
 }
+
+.bb-results-layout > *, .bb-filter-row > *, .bb-donor-info { min-width: 0; }
+.bb-donor-name-row, .bb-map-legend { flex-wrap: wrap; }
+.bb-donor-info, .bb-modal-donor-info { overflow-wrap: anywhere; }
+.bb-modal-backdrop { z-index: 2300; }
+@media (max-width: 900px) {
+    .bb-filter-row { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 640px) {
+    .bb-page { padding: 24px 0; }
+    .bb-filter-card { padding: 16px; }
+    .bb-location-btn, .bb-search-btn, .bb-select-wrap select { min-height: 44px; }
+    .bb-filter-row { grid-template-columns: minmax(0,1fr); gap: 12px; }
+    .bb-group-tabs { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); }
+    .bb-group-tab:first-child { grid-column: 1 / -1; }
+    .bb-group-tab { min-height: 40px; padding-inline: 4px; }
+    .bb-donor-row { display: grid; grid-template-columns: auto minmax(0,1fr); padding: 14px; gap: 12px; }
+    .bb-donor-right { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: flex-start; }
+    .bb-request-btn { margin-left: auto; min-height: 42px; }
+    .bb-modal { max-height: 92dvh; overflow-y: auto; }
+    .bb-modal-body { padding: 16px; }
+    #donorMap { height: clamp(240px, 42dvh, 350px); }
+}

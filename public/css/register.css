@@ -315,3 +315,15 @@ body { font-family: var(--font); background: var(--bg); color: var(--text-primar
     .bb-blood-grid { grid-template-columns: repeat(4, 1fr); }
     .bb-review-grid { grid-template-columns: 1fr; }
 }
+
+@media (max-width: 540px) {
+    .bb-page { padding: 24px 14px; }
+    .bb-register-heading h1 { font-size: 24px; }
+    .bb-stepper { align-items: flex-start; margin-bottom: 20px; }
+    .bb-step { flex: 1 1 0; flex-direction: column; text-align: center; gap: 6px; font-size: 12px; }
+    .bb-step-line { flex: 0 1 28px; margin: 13px 0 0; }
+    .bb-step-footer, .bb-review-row { flex-wrap: wrap; gap: 10px; }
+    .bb-step-footer button { flex: 1 1 auto; min-height: 44px; padding-inline: 12px; }
+    .bb-review-row, #accountEmail { overflow-wrap: anywhere; }
+    .bb-blood-btn { min-height: 44px; padding-inline: 4px; }
+}

@@ -294,3 +294,16 @@ body { font-family: var(--font); background: var(--bg); color: var(--text-primar
 #refreshGuest { margin-left: auto; }
 .bb-guest-row { display:flex; align-items:center; flex-wrap:wrap; gap:10px; padding:14px 20px; border-top:1px solid var(--border); font-size:14px; }
 .bb-guest-row span { flex:1 1 240px; overflow-wrap:anywhere; }
+
+.bb-post-layout > *, .bb-donor-context-left { min-width: 0; }
+.bb-donor-context-banner, .bb-units-row, .bb-prematch-header { flex-wrap: wrap; }
+.bb-guest-row, .bb-donor-context-left { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+    .bb-page { padding-block: 22px; }
+    .bb-warning-banner { display: block; line-height: 1.5; padding: 12px 16px; }
+    .bb-warning-banner svg { vertical-align: middle; }
+    .bb-post-form-card { padding: 18px 14px; }
+    .bb-blood-btn { padding-inline: 4px; min-height: 44px; }
+    .bb-urgency-tabs > * { flex: 1 1 90px; min-height: 44px; }
+    .bb-guest-row button { min-height: 42px; }
+}

@@ -591,3 +591,21 @@ body {
     .bb-hero-cta { flex-direction: column; align-items: flex-start; }
     .bb-hero-stats { flex-wrap: wrap; gap: 20px; }
 }
+
+@media (max-width: 640px) {
+    .bb-hero .bb-hero-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+    .bb-hero-stat { font-size: 10px; letter-spacing: .2px; }
+    .bb-hero-stat strong { margin-top: auto; }
+    .bb-hero-text h1 { font-size: clamp(28px, 7vw, 34px); }
+    .bb-hero-cta, .bb-cta-buttons { flex-direction: column; align-items: stretch; gap: 10px; }
+    .bb-hero-cta a, .bb-cta-buttons a { justify-content: center; min-height: 46px; }
+    .bb-stat-card { padding: 16px 12px; overflow-wrap: anywhere; }
+    .bb-stat-value { font-size: clamp(26px, 7vw, 34px); }
+    .bb-compat-card { padding: 16px; }
+    .bb-compat-tabs { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); }
+    .bb-compat-tab { padding-inline: 4px; min-height: 42px; }
+    .bb-cta-section { padding: 36px 18px; }
+    .bb-cta-inner h2 { font-size: 24px; }
+    .bb-feed-item { flex-wrap: wrap; }
+    .bb-footer-bottom { overflow-wrap: anywhere; }
+}

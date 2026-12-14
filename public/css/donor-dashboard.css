@@ -339,3 +339,14 @@ button:focus-visible, a:focus-visible { outline: 3px solid #4273c3; outline-offs
     .bb-dash-grid { gap: 16px; padding-top: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .bb-live-dot { animation: none; } }
+
+@media (max-width: 760px) {
+    .bb-profile-actions, .bb-profile-left { width: 100%; }
+    .bb-profile-actions button, .bb-dispatch-btns button, .bb-quick-btn { min-height: 44px; flex: 1 1 auto; }
+    .bb-quick-actions { flex-wrap: wrap; }
+    .bb-dispatch-top { flex-wrap: wrap; gap: 6px; }
+    .bb-dash-grid { grid-template-columns: minmax(0,1fr); padding-inline: 0; }
+    .bb-dispatch-body form { flex-wrap: wrap; }
+    .bb-dispatch-body :is(input,select,button) { max-width: 100%; }
+    .access input { font-size: 16px; }
+}
